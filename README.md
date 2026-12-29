@@ -86,7 +86,7 @@ mirror:
 | --- | --- |
 | `root` | Folder of the copies, from the repository root |
 | `sources[].repo` | Name of a repository under the same owner as the knowledge base |
-| `sources[].paths` | Git pathspecs of the docs |
+| `sources[].paths` | Git pathspecs of the docs, at least one |
 | `sources[].private` | `true` when reading the repository needs the App's token. Optional |
 
 The folder `<root>/<repo>` is **deleted and written again on every run**:
@@ -178,13 +178,8 @@ fails with `401` or `403`, pass a personal access token with `read:packages`:
 
 ## Development
 
-| Path | Content |
-| --- | --- |
-| `.github/workflows/knowledge-base.yaml` | The shared workflow: one job per feature, with checkouts, tokens and commits |
-| `.github/actions/` | Its two steps: `run` starts the code, `commit` commits and pushes. Not meant to be called from outside |
-| `src/<feature>/` | The code of a feature. It only reads settings and writes files |
-| `src/config/` | Reads `kb.yaml` and `.ok/config.yml` |
-| `src/Command.ts` | The commands that `run` can start |
+The code of a feature only reads settings and writes files. Checkouts, tokens and commits belong to the shared workflow.
+The actions in `.github/actions/` are its steps, not meant to be called from outside.
 
 `npm ci` needs a token with `read:packages` in `NODE_AUTH_TOKEN`. The checks are `npm run typecheck`, `npm run lint` and
 `npm test`. CI also runs both features on `example/`, compares the roadmap with the committed one, and calls the shared

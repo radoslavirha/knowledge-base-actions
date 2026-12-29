@@ -45,6 +45,7 @@ describe('MirrorSettingsReader', () => {
         ['sources', { root: 'copies/', sources: ['app'] }, 'mirror.sources in kb.yaml must be a list of mappings'],
         ['repo', { root: 'copies/', sources: [source, { paths: ['docs'] }] }, 'mirror.sources[1].repo in kb.yaml is required'],
         ['paths', { root: 'copies/', sources: [{ repo: 'app' }] }, 'mirror.sources[0].paths in kb.yaml is required'],
+        ['path', { root: 'copies/', sources: [{ ...source, paths: [] }] }, 'mirror.sources[0].paths in kb.yaml must name at least one path'],
         ['private', { root: 'copies/', sources: [{ ...source, private: 'yes' }] }, 'mirror.sources[0].private in kb.yaml must be true or false']
     ])('refuses a missing or wrong %s', (_name, mirror, message) => {
         expect(() => settings(mirror)).toThrow(message);

@@ -55,9 +55,9 @@ jobs:
       max-parallel: 1
       matrix:
         include: ${{ fromJSON(needs.mirror-sources.outputs.sources) }}
-    # One queue per source: a newer run supersedes a pending one for the same source.
+    # One queue per source and branch: a newer run supersedes a pending one for the same source.
     concurrency:
-      group: knowledge-base-mirror-${{ matrix.repo }}
+      group: knowledge-base-mirror-${{ matrix.repo }}-${{ github.ref_name }}
       cancel-in-progress: false
     steps:
       # The branch tip, not the commit that started the run: the jobs before this one have pushed.
@@ -102,9 +102,9 @@ jobs:
     name: Roadmap
     if: contains(fromJSON('["push", "workflow_run", "workflow_dispatch"]'), github.event_name)
     runs-on: ubuntu-latest
-    # A newer run supersedes a pending one: it reads the same branch tip.
+    # One queue per branch: a newer run supersedes a pending one, because it reads the same branch tip.
     concurrency:
-      group: knowledge-base-roadmap
+      group: knowledge-base-roadmap-${{ github.ref_name }}
       cancel-in-progress: false
     steps:
       # The branch tip, not the commit that started the run.

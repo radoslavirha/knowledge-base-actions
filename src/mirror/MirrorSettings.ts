@@ -39,7 +39,14 @@ export class MirrorSettingsReader {
                     throw new Error(`${source.nameOf('repo')} must be the name of a repository without its owner, not ${repo}`);
                 }
 
-                return { repo, private: source.flag('private'), paths: source.texts('paths') };
+                const paths = source.texts('paths');
+
+                // Without a pathspec git lists every file, so an empty list would copy the whole repository.
+                if (paths.length === 0) {
+                    throw new Error(`${source.nameOf('paths')} must name at least one path`);
+                }
+
+                return { repo, private: source.flag('private'), paths };
             })
         };
     }
