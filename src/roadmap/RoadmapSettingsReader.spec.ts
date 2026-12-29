@@ -1,22 +1,23 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { parse, stringify } from 'yaml';
-import type { Settings } from './Settings.ts';
-import { SettingsReader } from './SettingsReader.ts';
-import { TestKnowledgeBase } from './testing/TestKnowledgeBase.ts';
+import { KnowledgeBaseConfig } from '../config/KnowledgeBaseConfig.ts';
+import { TestKnowledgeBase } from '../testing/TestKnowledgeBase.ts';
+import type { RoadmapSettings } from './RoadmapSettings.ts';
+import { RoadmapSettingsReader } from './RoadmapSettingsReader.ts';
 
-describe('SettingsReader', () => {
+describe('RoadmapSettingsReader', () => {
     let knowledgeBase: TestKnowledgeBase;
 
     afterEach(() => knowledgeBase.remove());
 
-    const settings = (kbYaml?: string, okConfig?: string): Settings => {
+    const settings = (kbYaml?: string, okConfig?: string): RoadmapSettings | undefined => {
         knowledgeBase = new TestKnowledgeBase(kbYaml);
 
         if (okConfig !== undefined) {
             knowledgeBase.write('.ok/config.yml', okConfig);
         }
 
-        return new SettingsReader(knowledgeBase.directory).read();
+        return RoadmapSettingsReader.read(new KnowledgeBaseConfig(knowledgeBase.directory));
     };
 
     /** The test settings with the value at a dotted path replaced; `undefined` removes it. */
@@ -46,20 +47,31 @@ describe('SettingsReader', () => {
         ['contentRoot when .ok/config.yml names no folder', 'other: 1\n', 'docs/'],
         ['contentRoot when .ok/config.yml is empty', '', 'docs/']
     ])('takes the content folder from %s', (_name, okConfig, expected) => {
-        expect(settings(undefined, okConfig).contentRoot).toBe(expected);
+        expect(settings(undefined, okConfig)?.contentRoot).toBe(expected);
     });
 
     it.each([
-        'roadmap', 'roadmap.output', 'roadmap.waitsFor', 'roadmap.startWhen', 'roadmap.stage',
+        'roadmap.output', 'roadmap.waitsFor', 'roadmap.startWhen', 'roadmap.stage',
         'roadmap.stage.key', 'roadmap.stage.running', 'roadmap.stage.finished', 'roadmap.stage.closed'
     ])('fails without %s', (path) => {
         expect(() => settings(changed(path, undefined))).toThrow(`${path} in kb.yaml is required`);
     });
 
-    it('fails without kb.yaml', () => {
+    it.each([
+        ['without the block', 'mirror:\n  root: mirror/\n'],
+        ['with an empty kb.yaml', '']
+    ])('is off %s', (_name, kbYaml) => {
+        expect(settings(kbYaml)).toBeUndefined();
+    });
+
+    it('is off without kb.yaml', () => {
         knowledgeBase = new TestKnowledgeBase();
 
-        expect(() => new SettingsReader(`${knowledgeBase.directory}/missing`).read()).toThrow('roadmap in kb.yaml is required');
+        expect(RoadmapSettingsReader.read(new KnowledgeBaseConfig(`${knowledgeBase.directory}/missing`))).toBeUndefined();
+    });
+
+    it('fails for a block without content', () => {
+        expect(() => settings('contentRoot: docs/\nroadmap:\n')).toThrow('roadmap in kb.yaml is required');
     });
 
     it('fails without a content folder', () => {

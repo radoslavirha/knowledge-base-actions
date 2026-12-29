@@ -1,6 +1,6 @@
 import { LinkResolver } from '@radoslavirha/knowledge-base-links';
 import type { KnowledgeBaseDocument } from './KnowledgeBaseDocument.ts';
-import type { Settings } from './Settings.ts';
+import type { RoadmapSettings } from './RoadmapSettings.ts';
 
 /** `fix`: the document names one that does not exist or will never be finished. `check`: somebody has to look a condition up. */
 export type RoadmapState = 'fix' | 'ready' | 'check' | 'running' | 'waiting';
@@ -21,10 +21,10 @@ export interface RoadmapEntry {
 
 /** Decides which documents are on the roadmap, and what can be done about each. */
 export class Roadmap {
-    private readonly settings: Settings;
+    private readonly settings: RoadmapSettings;
     private readonly documents: ReadonlyMap<string, KnowledgeBaseDocument>;
 
-    public constructor(settings: Settings, documents: readonly KnowledgeBaseDocument[]) {
+    public constructor(settings: RoadmapSettings, documents: readonly KnowledgeBaseDocument[]) {
         this.settings = settings;
         this.documents = new Map(documents.map(document => [document.path, document]));
     }

@@ -1,16 +1,16 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join, posix, relative, sep } from 'node:path';
 import { KnowledgeBaseDocument } from './KnowledgeBaseDocument.ts';
-import type { Settings } from './Settings.ts';
-import { WorkflowLog } from './WorkflowLog.ts';
+import type { RoadmapSettings } from './RoadmapSettings.ts';
+import { WorkflowLog } from '../WorkflowLog.ts';
 
 /** Reads the documents of a knowledge base. */
 export class KnowledgeBase {
     private readonly root: string;
-    private readonly settings: Settings;
+    private readonly settings: RoadmapSettings;
 
     /** @param root Checkout of the knowledge base. */
-    public constructor(root: string, settings: Settings) {
+    public constructor(root: string, settings: RoadmapSettings) {
         this.root = root;
         this.settings = settings;
     }

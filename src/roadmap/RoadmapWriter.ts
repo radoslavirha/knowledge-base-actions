@@ -1,10 +1,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { KnowledgeBaseConfig } from '../config/KnowledgeBaseConfig.ts';
 import { KnowledgeBase } from './KnowledgeBase.ts';
 import { Roadmap } from './Roadmap.ts';
 import { RoadmapPage } from './RoadmapPage.ts';
-import { SettingsReader } from './SettingsReader.ts';
-import { WorkflowLog } from './WorkflowLog.ts';
+import { RoadmapSettingsReader } from './RoadmapSettingsReader.ts';
+import { WorkflowLog } from '../WorkflowLog.ts';
 
 /** Writes the roadmap page of one knowledge base. */
 export class RoadmapWriter {
@@ -15,8 +16,16 @@ export class RoadmapWriter {
         this.root = root;
     }
 
-    public run(): void {
-        const settings = new SettingsReader(this.root).read();
+    /** Returns the path of the page, or `undefined` when the feature is off. */
+    public run(): string | undefined {
+        const settings = RoadmapSettingsReader.read(new KnowledgeBaseConfig(this.root));
+
+        if (!settings) {
+            console.log('kb.yaml has no roadmap block: the roadmap is off');
+
+            return undefined;
+        }
+
         const entries = new Roadmap(settings, new KnowledgeBase(this.root, settings).documents()).entries();
         const output = join(this.root, settings.output);
 
@@ -29,5 +38,7 @@ export class RoadmapWriter {
         mkdirSync(dirname(output), { recursive: true });
         writeFileSync(output, new RoadmapPage(settings).render(entries));
         console.log(`${settings.output}: ${entries.length} documents`);
+
+        return settings.output;
     }
 }

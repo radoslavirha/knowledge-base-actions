@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { KnowledgeBaseDocument } from './KnowledgeBaseDocument.ts';
 import type { RoadmapEntry } from './Roadmap.ts';
 import { RoadmapPage } from './RoadmapPage.ts';
-import type { Settings } from './Settings.ts';
+import type { RoadmapSettings } from './RoadmapSettings.ts';
 
 describe('RoadmapPage', () => {
-    const settings: Settings = {
+    const settings: RoadmapSettings = {
         contentRoot: 'docs/',
         output: 'docs/plan.md',
         frontmatter: undefined,

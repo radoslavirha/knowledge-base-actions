@@ -10,7 +10,7 @@ export interface StageSettings {
 }
 
 /** The `roadmap` block of a knowledge base's `kb.yaml`, and its content folder. */
-export interface Settings {
+export interface RoadmapSettings {
     /** The folder with the documents, relative to the repository root and ending in `/`. */
     readonly contentRoot: string;
     /** The page to write, relative to the repository root. */

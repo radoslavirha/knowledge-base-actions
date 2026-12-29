@@ -1,4 +1,9 @@
 contentRoot: docs/
+mirror:
+  root: mirror/
+  sources:
+    - repo: knowledge-base-actions
+      paths: [README.md]
 roadmap:
   output: docs/roadmap.md
   frontmatter:                 # written at the top of the page

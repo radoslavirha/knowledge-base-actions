@@ -1,7 +1,7 @@
 {
-    "name": "knowledge-base-roadmap-action",
+    "name": "knowledge-base-actions",
     "version": "1.0.0",
-    "description": "Composite action that writes a roadmap page from the frontmatter of a knowledge base's documents",
+    "description": "Shared workflow for knowledge bases of markdown documents: mirrors docs of other repositories, writes a roadmap",
     "license": "MIT",
     "private": true,
     "type": "module",

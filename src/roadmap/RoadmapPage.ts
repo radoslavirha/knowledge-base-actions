@@ -2,7 +2,7 @@ import { posix } from 'node:path';
 import { stringify } from 'yaml';
 import type { KnowledgeBaseDocument } from './KnowledgeBaseDocument.ts';
 import type { RoadmapEntry, RoadmapState } from './Roadmap.ts';
-import type { Settings } from './Settings.ts';
+import type { RoadmapSettings } from './RoadmapSettings.ts';
 
 /**
  * Writes the roadmap as markdown: a diagram and one list per state.
@@ -21,9 +21,9 @@ export class RoadmapPage {
 
     private static readonly LABEL_LENGTH = 60;
 
-    private readonly settings: Settings;
+    private readonly settings: RoadmapSettings;
 
-    public constructor(settings: Settings) {
+    public constructor(settings: RoadmapSettings) {
         this.settings = settings;
     }
 

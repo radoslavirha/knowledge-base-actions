@@ -39,11 +39,41 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Remove the page of the sample knowledge base
         run: rm example/docs/roadmap.md
       - name: Write it again
-        uses: ./
+        uses: ./.github/actions/run
         with:
+          command: roadmap
           path: example
       - name: Compare it with the committed page
         run: git diff --exit-code
+      - name: List the sources of the sample knowledge base
+        id: list
+        uses: ./.github/actions/run
+        with:
+          command: mirror-sources
+          path: example
+      - name: Mirror this repository, its only source
+        id: mirror
+        uses: ./.github/actions/run
+        with:
+          command: mirror
+          path: example
+          repo: ${{ fromJSON(steps.list.outputs.sources)[0].repo }}
+          source: .
+      - name: Look for the copy
+        run: test -f "example/$FOLDER/README.md"
+        env:
+          FOLDER: ${{ steps.mirror.outputs.folder }}
+
+  # This repository has no kb.yaml, so every feature is off and nothing is committed. It shows that the workflow is valid
+  # and finds its actions.
+  shared-workflow:
+    name: Shared workflow
+    permissions:
+      contents: write
+      packages: read
+    uses: $/.github/workflows/knowledge-base.yaml

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TestKnowledgeBase } from '../testing/TestKnowledgeBase.ts';
 import { RoadmapWriter } from './RoadmapWriter.ts';
-import { TestKnowledgeBase } from './testing/TestKnowledgeBase.ts';
 
 describe('RoadmapWriter', () => {
     let knowledgeBase: TestKnowledgeBase;
@@ -44,6 +44,14 @@ describe('RoadmapWriter', () => {
         knowledgeBase.write('README.md', content);
 
         expect(run()).toContain('No document is on the roadmap.');
+    });
+
+    it('writes nothing when kb.yaml has no roadmap block', () => {
+        knowledgeBase.write('kb.yaml', 'contentRoot: docs/\n');
+
+        expect(new RoadmapWriter(knowledgeBase.directory).run()).toBeUndefined();
+        expect(knowledgeBase.exists('docs')).toBe(false);
+        expect(log).toHaveBeenCalledWith('kb.yaml has no roadmap block: the roadmap is off');
     });
 
     it('creates the folder of the page', () => {

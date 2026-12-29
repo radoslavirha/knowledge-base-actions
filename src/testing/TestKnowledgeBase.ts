@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -18,7 +18,7 @@ export class TestKnowledgeBase {
         ''
     ].join('\n');
 
-    public readonly directory: string = mkdtempSync(join(tmpdir(), 'roadmap-'));
+    public readonly directory: string = mkdtempSync(join(tmpdir(), 'knowledge-base-'));
 
     public constructor(kbYaml: string = TestKnowledgeBase.KB_YAML) {
         this.write('kb.yaml', kbYaml);
@@ -33,6 +33,10 @@ export class TestKnowledgeBase {
 
     public read(file: string): string {
         return readFileSync(join(this.directory, file), 'utf8');
+    }
+
+    public exists(path: string): boolean {
+        return existsSync(join(this.directory, path));
     }
 
     public remove(): void {
