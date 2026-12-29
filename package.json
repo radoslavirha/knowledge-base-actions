@@ -1,0 +1,32 @@
+{
+    "name": "knowledge-base-roadmap-action",
+    "version": "1.0.0",
+    "description": "Composite action that writes a roadmap page from the frontmatter of a knowledge base's documents",
+    "license": "MIT",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint .",
+        "test": "vitest run"
+    },
+    "devDependencies": {
+        "@radoslavirha/config-eslint": "^0.5.2",
+        "@radoslavirha/config-typescript": "^1.2.0",
+        "@radoslavirha/config-vitest": "^0.6.0",
+        "@types/mdast": "^4.0.4",
+        "@types/node": "^24.19.5",
+        "@vitest/coverage-v8": "5.1.0",
+        "eslint": "10.14.0",
+        "tslib": "2.9.1",
+        "typescript": "6.0.3",
+        "vitest": "5.1.0"
+    },
+    "dependencies": {
+        "@radoslavirha/knowledge-base-links": "^0.2.0",
+        "yaml": "^2.9.1"
+    }
+}
