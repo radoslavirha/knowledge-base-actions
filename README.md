@@ -1,5 +1,16 @@
 # knowledge-base-actions
 
+> [!IMPORTANT]
+> This workflow has moved to [knowledge-base-apps](https://github.com/radoslavirha/knowledge-base-apps/blob/main/actions/knowledge-base-actions/README.md),
+> and this repository is archived. In the workflow of your knowledge base, change one line. Inputs, secrets, permissions, triggers and `kb.yaml` stay
+> as they are:
+>
+> ```yaml
+> uses: radoslavirha/knowledge-base-apps/.github/workflows/knowledge-base.yaml@v1
+> ```
+>
+> The tag `v1` of this repository gets no more changes.
+
 One GitHub workflow for knowledge bases of markdown documents. A knowledge base calls it, and the blocks of its
 `kb.yaml` say what it does:
 
